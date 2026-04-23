@@ -1,0 +1,173 @@
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="icon">💬</div>
+    <h1>Feedback Form</h1>
+    <h3>Yuva Sangam Programme</h3>
+  </div>
+
+  <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
+
+    <!-- Q1 -->
+    <div class="question-card">
+      <div class="q-title">
+        <span class="q-number">1</span>
+        How would you rate your overall experience?
+      </div>
+
+      <div class="options grid-4">
+        <label class="pill" *ngFor="let opt of ['Excellent','Very Good','Good','Fair']">
+          <input type="radio" formControlName="experience" [value]="opt">
+          <span>{{opt}}</span>
+        </label>
+      </div>
+
+      <div class="error" *ngIf="feedbackForm.get('experience')?.touched && feedbackForm.get('experience')?.invalid">
+        Please select your experience
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card">
+      <div class="q-title">
+        <span class="q-number">2</span>
+        Did the programme meet your expectations?
+      </div>
+
+      <div class="options grid-3">
+        <label class="pill" *ngFor="let opt of ['Fully','Partially','Not at all']">
+          <input type="radio" formControlName="expectation" [value]="opt">
+          <span>{{opt}}</span>
+        </label>
+      </div>
+
+      <div class="error" *ngIf="feedbackForm.get('expectation')?.touched && feedbackForm.get('expectation')?.invalid">
+        Please select an option
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card">
+      <div class="q-title">
+        <span class="q-number">3</span>
+        Understanding of India’s diversity & unity?
+      </div>
+
+      <div class="options grid-4">
+        <label class="pill" *ngFor="let opt of ['Very High','High','Moderate','Low']">
+          <input type="radio" formControlName="understanding" [value]="opt">
+          <span>{{opt}}</span>
+        </label>
+      </div>
+
+      <div class="error" *ngIf="feedbackForm.get('understanding')?.touched && feedbackForm.get('understanding')?.invalid">
+        Please select an option
+      </div>
+    </div>
+
+    <!-- Q4 TABLE -->
+    <div class="question-card">
+      <div class="q-title">
+        <span class="q-number">4</span>
+        Rate programme aspects
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th *ngFor="let n of [1,2,3,4,5]">{{ n }}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let aspect of aspects">
+              <td>{{ aspect }}</td>
+              <td *ngFor="let n of [1,2,3,4,5]">
+                <input type="radio" [formControlName]="aspect" [value]="n">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="error" *ngIf="feedbackForm.invalid && feedbackForm.touched">
+        Please rate all aspects
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card">
+      <div class="q-title">
+        <span class="q-number">5</span>
+        Most impactful part?
+      </div>
+
+      <textarea formControlName="impact"></textarea>
+
+      <div class="error" *ngIf="feedbackForm.get('impact')?.touched && feedbackForm.get('impact')?.invalid">
+        This field is required
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-card">
+      <div class="q-title">
+        <span class="q-number">6</span>
+        Suggestions for improvement?
+      </div>
+
+      <textarea formControlName="improvement"></textarea>
+
+      <div class="error" *ngIf="feedbackForm.get('improvement')?.touched && feedbackForm.get('improvement')?.invalid">
+        This field is required
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-card">
+      <div class="q-title">
+        <span class="q-number">7</span>
+        Allow location access?
+      </div>
+
+      <div class="options grid-2">
+        <label class="pill">
+          <input type="radio" formControlName="location" value="yes">
+          <span>Yes</span>
+        </label>
+
+        <label class="pill">
+          <input type="radio" formControlName="location" value="no">
+          <span>No</span>
+        </label>
+      </div>
+
+      <div class="error" *ngIf="feedbackForm.get('location')?.touched && feedbackForm.get('location')?.invalid">
+        Please select an option
+      </div>
+
+      <!-- Location Status -->
+      <div style="margin-top:10px;">
+
+        <div *ngIf="feedbackForm.get('location')?.value === 'yes' && !feedbackForm.value.latitude" class="error">
+          Waiting for location...
+        </div>
+
+        <!-- <div *ngIf="areaName">
+          📍 {{ areaName }}
+        </div> -->
+
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <button type="submit" [disabled]="feedbackForm.invalid">
+      ✈️ Submit Feedback
+    </button>
+
+  </form>
+
+</div>
