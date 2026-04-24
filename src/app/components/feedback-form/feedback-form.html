@@ -1,11 +1,39 @@
 <div class="container">
-
+ 
   <!-- HEADER -->
   <div class="header">
     <div class="icon">💬</div>
     <h1>Feedback Form</h1>
     <h3>Yuva Sangam Programme</h3>
   </div>
+
+<!-- USER PROFILE DROPDOWN (Top Right) -->
+<div class="user-profile-header">
+  <button class="profile-btn" (click)="toggleProfileMenu()">
+    <img *ngIf="userPicture" [src]="userPicture" [alt]="userName" class="profile-pic">
+    <span *ngIf="!userPicture" class="profile-pic-default">{{ userName.charAt(0) }}</span>
+  </button>
+
+  <!-- Dropdown Menu -->
+  <div *ngIf="showProfileMenu" class="profile-dropdown">
+    <div class="profile-info">
+      <img *ngIf="userPicture" [src]="userPicture" [alt]="userName" class="profile-pic-large">
+      <span *ngIf="!userPicture" class="profile-pic-large-default">{{ userName.charAt(0) }}</span>
+      <div class="user-details">
+        <p class="user-name">{{ userName }}</p>
+        <p class="user-email">{{ userEmail }}</p>
+      </div>
+    </div>
+    <hr>
+    <button class="logout-option" (click)="logout()">
+      🚪 Logout
+    </button>
+  </div>
+</div>
+
+<!-- Click outside to close -->
+<div *ngIf="showProfileMenu" class="backdrop" (click)="toggleProfileMenu()"></div>
+
 
   <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
 
@@ -149,24 +177,34 @@
         Please select an option
       </div>
 
-      <!-- Location Status -->
-      <div style="margin-top:10px;">
-
-        <div *ngIf="feedbackForm.get('location')?.value === 'yes' && !feedbackForm.value.latitude" class="error">
-          Waiting for location...
-        </div>
-
-        <!-- <div *ngIf="areaName">
-          📍 {{ areaName }}
-        </div> -->
-
-      </div>
+     <!-- Location Status -->
+<div style="margin-top:10px;">
+  <div *ngIf="feedbackForm.get('location')?.value === 'yes' && feedbackForm.value.latitude === null" class="error">
+    📍 Waiting for location...
+  </div>
+</div>
     </div>
 
     <!-- SUBMIT -->
     <button type="submit" [disabled]="feedbackForm.invalid">
       ✈️ Submit Feedback
     </button>
+
+<!-- LOADER -->
+<div class="overlay" *ngIf="isSubmitting">
+  <div class="loader-box">
+    <div class="spinner"></div>
+    <p>Submitting your feedback...</p>
+  </div>
+</div>
+
+<!-- SUCCESS DIALOG -->
+<div class="overlay" *ngIf="showSuccess">
+  <div class="success-box">
+    <h2>🙏 Thank You!</h2>
+    <p>Your feedback has been submitted successfully.</p>
+  </div>
+</div>
 
   </form>
 
