@@ -10,79 +10,157 @@ declare var google: any;
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="login-container">
-      <div class="login-box">
-        <div class="logo-section">
-          <h1>🌍 Yuva Sangam</h1>
-          <h2>Feedback Form</h2>
-        </div>
-        
-        <p>Sign in with your Google account to share your valuable feedback</p>
-        
-        <div id="googleSignInButton" class="google-button"></div>
-        
-        <p class="info-text">Your feedback helps us improve the programme</p>
-      </div>
+   <div class="login-container">
+  <div class="glass-card">
+
+    <div class="logo-section">
+      <h1>🌍 Yuva Sangam</h1>
+      <h2>Feedback Form</h2>
     </div>
+
+    <p class="subtitle">
+      Sign in with your Google account to share your valuable feedback
+    </p>
+
+    <div id="googleSignInButton" class="google-button"></div>
+
+    <p class="info-text">
+      Your feedback helps us improve the programme
+    </p>
+
+  </div>
+</div>
   `,
   styles: [`
-    .login-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      font-family: 'Inter', sans-serif;
-    }
-    
-    .login-box {
-      background: white;
-      padding: 60px 40px;
-      border-radius: 15px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-      text-align: center;
-      max-width: 400px;
-      width: 100%;
-    }
-    
-    .logo-section {
-      margin-bottom: 30px;
-    }
-    
-    .logo-section h1 {
-      font-size: 2.5rem;
-      color: #333;
-      margin: 0 0 10px 0;
-    }
-    
-    .logo-section h2 {
-      font-size: 1.2rem;
-      color: #667eea;
-      margin: 0;
-      font-weight: 500;
-    }
-    
-    p {
-      color: #666;
-      margin: 15px 0;
-      line-height: 1.6;
-    }
-    
-    .info-text {
-      font-size: 0.9rem;
-      color: #999;
-      margin-top: 20px;
-    }
-    
-    ::ng-deep #googleSignInButton {
-      display: flex;
-      justify-content: center;
-      margin: 30px 0;
-    }
-    
-    ::ng-deep .g_id_signin > div {
-      margin: 0 auto;
-    }
+   /* ===== GLOBAL ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ===== BACKGROUND ===== */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+
+  background: linear-gradient(
+    135deg,
+    #667eea 0%,
+    #764ba2 50%,
+    #ff7eb3 100%
+  );
+
+  padding: 20px;
+}
+
+/* ===== GLASS CARD ===== */
+.glass-card {
+  width: 100%;
+  max-width: 420px;
+
+  padding: 40px 30px;
+
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25);
+
+  text-align: center;
+
+  transition: all 0.3s ease;
+}
+
+/* Hover effect (desktop only) */
+@media (hover: hover) {
+  .glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ===== LOGO ===== */
+.logo-section h1 {
+  font-size: 2.2rem;
+  margin-bottom: 5px;
+  color: #fff;
+}
+
+.logo-section h2 {
+  font-size: 1.1rem;
+  color: #e0e7ff;
+  font-weight: 500;
+}
+
+/* ===== TEXT ===== */
+.subtitle {
+  margin: 20px 0;
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.info-text {
+  margin-top: 25px;
+  font-size: 0.8rem;
+  color: #cbd5f5;
+}
+
+/* ===== GOOGLE BUTTON ===== */
+#googleSignInButton {
+  display: flex;
+  justify-content: center;
+  margin: 25px 0;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* 📱 Mobile */
+@media (max-width: 480px) {
+  .glass-card {
+    padding: 30px 20px;
+    border-radius: 15px;
+  }
+
+  .logo-section h1 {
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+}
+
+/* 💻 Tablet */
+@media (min-width: 481px) and (max-width: 768px) {
+  .glass-card {
+    max-width: 450px;
+  }
+}
+
+/* 🖥️ Large screens */
+@media (min-width: 1200px) {
+  .glass-card {
+    max-width: 500px;
+    padding: 50px;
+  }
+
+  .logo-section h1 {
+    font-size: 2.5rem;
+  }
+}
   `]
 })
 export class LoginComponent implements OnInit, AfterViewInit {
