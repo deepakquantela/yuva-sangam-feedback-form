@@ -47,8 +47,9 @@ export class FeedbackForm implements OnInit, OnDestroy {
       impact: ['', Validators.required],
       improvement: ['', Validators.required],
       location: ['', Validators.required],
-      latitude: [''],
-      longitude: [''],
+
+      latitude: [null],
+      longitude: [null],
       areaName: [''],
 
       Tourism: ['', Validators.required],
@@ -68,7 +69,67 @@ export class FeedbackForm implements OnInit, OnDestroy {
       }
     });
 
+    // ✅ LISTEN FOR LOCATION CHANGE
+    this.feedbackForm.get('location')?.valueChanges.subscribe(value => {
+      if (value === 'yes') {
+        this.getLocation();
+      } else {
+        this.feedbackForm.patchValue({
+          latitude: null,
+          longitude: null,
+          areaName: ''
+        });
+      }
+    });
+
     window.addEventListener('beforeunload', this.handleUnload);
+  }
+
+  // ======================
+  // GET LOCATION
+  // ======================
+  getLocation() {
+    if (!navigator.geolocation) {
+      alert('Geolocation is not supported by your browser');
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+
+        console.log('Location fetched:', lat, lng);
+
+        this.feedbackForm.patchValue({
+          latitude: lat,
+          longitude: lng
+        });
+
+        // ✅ GET AREA NAME
+        this.getAreaName(lat, lng);
+      },
+      (error) => {
+        console.error('Location error:', error);
+        alert('Location access denied or unavailable');
+      }
+    );
+  }
+
+  // ======================
+  // GET AREA NAME (YOUR CODE)
+  // ======================
+  getAreaName(lat: number, lng: number) {
+    fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`)
+      .then(res => res.json())
+      .then(data => {
+        const area = data?.address?.suburb || data?.address?.city || '';
+
+        this.feedbackForm.patchValue({
+          areaName: area
+        });
+      })
+      .catch(() => {});
   }
 
   // ======================
@@ -109,21 +170,21 @@ export class FeedbackForm implements OnInit, OnDestroy {
     this.appsScriptService.submitFeedback(finalJson)
       .then(() => {
 
-       setTimeout(() => {
-  this.isSubmitting = false;
+        setTimeout(() => {
+          this.isSubmitting = false;
 
-  setTimeout(() => {
-    this.showSuccess = true;
+          setTimeout(() => {
+            this.showSuccess = true;
 
-    this.logoutTimer = setTimeout(() => {
-      this.forceLogout();
-    }, 2000);
+            this.logoutTimer = setTimeout(() => {
+              this.forceLogout();
+            }, 2000);
 
-    this.feedbackForm.reset();
+            this.feedbackForm.reset();
 
-  }, 200); // small delay for smooth UX
+          }, 200);
 
-}, 2000);
+        }, 2000);
 
       });
   }
