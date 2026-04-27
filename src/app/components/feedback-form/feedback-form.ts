@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { GoogleAuthService } from '../../google-auth-service';
 import { AppsScriptService } from '../../app-script-service';
 import { Router } from '@angular/router';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-feedback-form',
@@ -33,12 +34,14 @@ export class FeedbackForm implements OnInit, OnDestroy {
     'People-to-People Connect',
     'Technology & Innovation'
   ];
+locationLoading = false;
 
   constructor(
     private fb: FormBuilder,
     private authService: GoogleAuthService,
     private appsScriptService: AppsScriptService,
-    private router: Router
+    private router: Router,
+     private cdr: ChangeDetectorRef
   ) {
     this.feedbackForm = this.fb.group({
       experience: ['', Validators.required],
@@ -73,17 +76,24 @@ export class FeedbackForm implements OnInit, OnDestroy {
     });
 
     // ✅ LISTEN FOR LOCATION CHANGE
-    this.feedbackForm.get('location')?.valueChanges.subscribe(value => {
-      if (value === 'yes') {
-        this.getLocation();
-      } else {
-        this.feedbackForm.patchValue({
-          latitude: null,
-          longitude: null,
-          areaName: ''
-        });
-      }
+  this.feedbackForm.get('location')?.valueChanges.subscribe(value => {
+  if (value === 'yes') {
+    this.locationLoading = true;   // ← start loader
+    this.feedbackForm.patchValue({
+      latitude: null,
+      longitude: null,
+      areaName: ''
     });
+    this.getLocation();
+  } else {
+    this.locationLoading = false;  // ← stop loader
+    this.feedbackForm.patchValue({
+      latitude: 0,
+      longitude: 0,
+      areaName: ''
+    });
+  }
+});
 
     window.addEventListener('beforeunload', this.handleUnload);
   }
@@ -91,49 +101,54 @@ export class FeedbackForm implements OnInit, OnDestroy {
   // ======================
   // GET LOCATION
   // ======================
-  getLocation() {
-    if (!navigator.geolocation) {
-      alert('Geolocation is not supported by your browser');
-      return;
+getLocation() {
+  if (!navigator.geolocation) {
+    alert('Geolocation is not supported by your browser');
+    this.locationLoading = false;
+    this.cdr.detectChanges();   // ← add
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+
+      this.feedbackForm.patchValue({
+        latitude: lat,
+        longitude: lng
+      });
+
+      this.getAreaName(lat, lng);
+    },
+    (error) => {
+      console.error('Location error:', error);
+      alert('Location access denied or unavailable');
+      this.locationLoading = false;
+      this.cdr.detectChanges();   // ← add
+      this.feedbackForm.patchValue({
+        latitude: 0,
+        longitude: 0,
+        areaName: ''
+      });
     }
+  );
+}
 
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const lat = position.coords.latitude;
-        const lng = position.coords.longitude;
-
-        console.log('Location fetched:', lat, lng);
-
-        this.feedbackForm.patchValue({
-          latitude: lat,
-          longitude: lng
-        });
-
-        // ✅ GET AREA NAME
-        this.getAreaName(lat, lng);
-      },
-      (error) => {
-        console.error('Location error:', error);
-        alert('Location access denied or unavailable');
-      }
-    );
-  }
-
-  // ======================
-  // GET AREA NAME (YOUR CODE)
-  // ======================
-  getAreaName(lat: number, lng: number) {
-    fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`)
-      .then(res => res.json())
-      .then(data => {
-        const area = data?.address?.suburb || data?.address?.city || '';
-
-        this.feedbackForm.patchValue({
-          areaName: area
-        });
-      })
-      .catch(() => {});
-  }
+getAreaName(lat: number, lng: number) {
+  fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`)
+    .then(res => res.json())
+    .then(data => {
+      const area = data?.address?.suburb || data?.address?.city || data?.address?.town || '';
+      this.feedbackForm.patchValue({ areaName: area });
+      this.locationLoading = false;
+      this.cdr.detectChanges();   // ← add
+    })
+    .catch(() => {
+      this.locationLoading = false;
+      this.cdr.detectChanges();   // ← add
+    });
+}
 
 
   get showChallengeDetail(): boolean {

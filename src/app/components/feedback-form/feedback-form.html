@@ -178,10 +178,29 @@
       </div>
 
      <!-- Location Status -->
+<!-- Location Status -->
 <div style="margin-top:10px;">
-  <div *ngIf="feedbackForm.get('location')?.value === 'yes' && feedbackForm.value.latitude === null" class="error">
-    📍 Waiting for location...
+
+  <!-- LOADER while fetching -->
+  <div *ngIf="locationLoading" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#888;">
+    <div style="
+      width: 16px; height: 16px;
+      border: 2px solid #ccc;
+      border-top-color: #555;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    "></div>
+    Fetching your location...
   </div>
+
+  <!-- SUCCESS after location fetched -->
+  <div *ngIf="!locationLoading && feedbackForm.get('location')?.value === 'yes' && feedbackForm.value.latitude !== null && feedbackForm.value.latitude !== 0"
+    style="font-size:13px; color: green;">
+    📍 {{ feedbackForm.value.areaName || 'Location captured' }}
+    ({{ feedbackForm.value.latitude | number:'1.4-4' }}, {{ feedbackForm.value.longitude | number:'1.4-4' }})
+  </div>
+
 </div>
     </div>
 
