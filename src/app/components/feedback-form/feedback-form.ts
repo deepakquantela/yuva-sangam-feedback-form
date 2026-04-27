@@ -56,7 +56,10 @@ export class FeedbackForm implements OnInit, OnDestroy {
       'Culture & Traditions': ['', Validators.required],
       'Development & Governance': ['', Validators.required],
       'People-to-People Connect': ['', Validators.required],
-      'Technology & Innovation': ['', Validators.required]
+      'Technology & Innovation': ['', Validators.required],
+
+      challenge: ['', Validators.required],
+      challengeDetail: ['']
     });
   }
 
@@ -132,6 +135,12 @@ export class FeedbackForm implements OnInit, OnDestroy {
       .catch(() => {});
   }
 
+
+  get showChallengeDetail(): boolean {
+  const val = this.feedbackForm.get('challenge')?.value;
+  return val && val !== 'No';
+}
+
   // ======================
   // SUBMIT
   // ======================
@@ -160,10 +169,15 @@ export class FeedbackForm implements OnInit, OnDestroy {
         impact: data.impact,
         improvement: data.improvement
       },
+      
       ratings: this.aspects.reduce((acc: any, aspect: string) => {
         acc[aspect] = data[aspect];
         return acc;
       }, {}),
+    challenge: {
+    type: data.challenge,
+    detail: data.challengeDetail
+     },
       timestamp: new Date().toISOString()
     };
 

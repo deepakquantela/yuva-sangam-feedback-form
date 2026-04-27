@@ -185,6 +185,34 @@
 </div>
     </div>
 
+    
+<!-- Q8 -->
+<div class="question-card">
+  <div class="q-title">
+    <span class="q-number">8</span>
+    Are you facing any kind of challenge?
+  </div>
+
+  <div class="options grid-2">
+    <label class="pill" *ngFor="let opt of ['In hostel', 'During your journey', 'While travelling', 'No']">
+      <input type="radio" formControlName="challenge" [value]="opt">
+      <span>{{ opt }}</span>
+    </label>
+  </div>
+
+  <div class="error" *ngIf="feedbackForm.get('challenge')?.touched && feedbackForm.get('challenge')?.invalid">
+    Please select an option
+  </div>
+
+  <!-- Conditional textbox -->
+  <div *ngIf="showChallengeDetail" style="margin-top: 14px;">
+    <label style="font-size: 14px; color: var(--color-text-secondary); display: block; margin-bottom: 6px;">
+      Please describe your challenge:
+    </label>
+    <textarea formControlName="challengeDetail" placeholder="Tell us more..."></textarea>
+  </div>
+</div>
+
     <!-- SUBMIT -->
     <button type="submit" [disabled]="feedbackForm.invalid">
       ✈️ Submit Feedback
