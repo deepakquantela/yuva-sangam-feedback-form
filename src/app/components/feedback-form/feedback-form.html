@@ -1,56 +1,55 @@
 <div class="container">
- 
+
+  <!-- AMBIENT BACKGROUND ORBS -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
   <!-- HEADER -->
   <div class="header">
+    <div class="header-badge">Yuva Sangam Programme</div>
     <div class="icon">💬</div>
-    <h1>Feedback Form</h1>
-    <h3>Yuva Sangam Programme</h3>
+    <h1>Share Your Experience</h1>
+    <p class="header-sub">Your feedback helps shape a better programme</p>
   </div>
 
-<!-- USER PROFILE DROPDOWN (Top Right) -->
-<div class="user-profile-header">
-  <button class="profile-btn" (click)="toggleProfileMenu()">
-    <img *ngIf="userPicture" [src]="userPicture" [alt]="userName" class="profile-pic">
-    <span *ngIf="!userPicture" class="profile-pic-default">{{ userName.charAt(0) }}</span>
-  </button>
-
-  <!-- Dropdown Menu -->
-  <div *ngIf="showProfileMenu" class="profile-dropdown">
-    <div class="profile-info">
-      <img *ngIf="userPicture" [src]="userPicture" [alt]="userName" class="profile-pic-large">
-      <span *ngIf="!userPicture" class="profile-pic-large-default">{{ userName.charAt(0) }}</span>
-      <div class="user-details">
-        <p class="user-name">{{ userName }}</p>
-        <p class="user-email">{{ userEmail }}</p>
-      </div>
-    </div>
-    <hr>
-    <button class="logout-option" (click)="logout()">
-      🚪 Logout
+  <!-- USER PROFILE DROPDOWN -->
+  <div class="user-profile-header">
+    <button class="profile-btn" (click)="toggleProfileMenu()">
+      <img *ngIf="userPicture" [src]="userPicture" [alt]="userName" class="profile-pic">
+      <span *ngIf="!userPicture" class="profile-pic-default">{{ userName.charAt(0) }}</span>
     </button>
+
+    <div *ngIf="showProfileMenu" class="profile-dropdown">
+      <div class="profile-info">
+        <img *ngIf="userPicture" [src]="userPicture" [alt]="userName" class="profile-pic-large">
+        <span *ngIf="!userPicture" class="profile-pic-large-default">{{ userName.charAt(0) }}</span>
+        <div class="user-details">
+          <p class="user-name">{{ userName }}</p>
+          <p class="user-email">{{ userEmail }}</p>
+        </div>
+      </div>
+      <hr>
+      <button class="logout-option" (click)="logout()">🚪 Logout</button>
+    </div>
   </div>
-</div>
 
-<!-- Click outside to close -->
-<div *ngIf="showProfileMenu" class="backdrop" (click)="toggleProfileMenu()"></div>
-
+  <div *ngIf="showProfileMenu" class="backdrop" (click)="toggleProfileMenu()"></div>
 
   <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
 
     <!-- Q1 -->
     <div class="question-card">
       <div class="q-title">
-        <span class="q-number">1</span>
-        How would you rate your overall experience?
+        <span class="q-number">01</span>
+        <span class="q-text">How would you rate your overall experience?</span>
       </div>
-
       <div class="options grid-4">
         <label class="pill" *ngFor="let opt of ['Excellent','Very Good','Good','Fair']">
           <input type="radio" formControlName="experience" [value]="opt">
           <span>{{opt}}</span>
         </label>
       </div>
-
       <div class="error" *ngIf="feedbackForm.get('experience')?.touched && feedbackForm.get('experience')?.invalid">
         Please select your experience
       </div>
@@ -59,17 +58,15 @@
     <!-- Q2 -->
     <div class="question-card">
       <div class="q-title">
-        <span class="q-number">2</span>
-        Did the programme meet your expectations?
+        <span class="q-number">02</span>
+        <span class="q-text">Did the programme meet your expectations?</span>
       </div>
-
       <div class="options grid-3">
         <label class="pill" *ngFor="let opt of ['Fully','Partially','Not at all']">
           <input type="radio" formControlName="expectation" [value]="opt">
           <span>{{opt}}</span>
         </label>
       </div>
-
       <div class="error" *ngIf="feedbackForm.get('expectation')?.touched && feedbackForm.get('expectation')?.invalid">
         Please select an option
       </div>
@@ -78,17 +75,15 @@
     <!-- Q3 -->
     <div class="question-card">
       <div class="q-title">
-        <span class="q-number">3</span>
-        Understanding of India’s diversity & unity?
+        <span class="q-number">03</span>
+        <span class="q-text">Understanding of India's diversity &amp; unity?</span>
       </div>
-
       <div class="options grid-4">
         <label class="pill" *ngFor="let opt of ['Very High','High','Moderate','Low']">
           <input type="radio" formControlName="understanding" [value]="opt">
           <span>{{opt}}</span>
         </label>
       </div>
-
       <div class="error" *ngIf="feedbackForm.get('understanding')?.touched && feedbackForm.get('understanding')?.invalid">
         Please select an option
       </div>
@@ -97,10 +92,13 @@
     <!-- Q4 TABLE -->
     <div class="question-card">
       <div class="q-title">
-        <span class="q-number">4</span>
-        Rate programme aspects
+        <span class="q-number">04</span>
+        <span class="q-text">Rate programme aspects</span>
       </div>
-
+      <div class="rating-legend">
+        <span>1 = Poor</span>
+        <span>5 = Excellent</span>
+      </div>
       <div class="table-wrapper">
         <table>
           <thead>
@@ -109,7 +107,6 @@
               <th *ngFor="let n of [1,2,3,4,5]">{{ n }}</th>
             </tr>
           </thead>
-
           <tbody>
             <tr *ngFor="let aspect of aspects">
               <td>{{ aspect }}</td>
@@ -120,7 +117,6 @@
           </tbody>
         </table>
       </div>
-
       <div class="error" *ngIf="feedbackForm.invalid && feedbackForm.touched">
         Please rate all aspects
       </div>
@@ -129,12 +125,10 @@
     <!-- Q5 -->
     <div class="question-card">
       <div class="q-title">
-        <span class="q-number">5</span>
-        Most impactful part?
+        <span class="q-number">05</span>
+        <span class="q-text">Most impactful part of the programme?</span>
       </div>
-
-      <textarea formControlName="impact"></textarea>
-
+      <textarea formControlName="impact" placeholder="Share what left the strongest impression on you..."></textarea>
       <div class="error" *ngIf="feedbackForm.get('impact')?.touched && feedbackForm.get('impact')?.invalid">
         This field is required
       </div>
@@ -143,12 +137,10 @@
     <!-- Q6 -->
     <div class="question-card">
       <div class="q-title">
-        <span class="q-number">6</span>
-        Suggestions for improvement?
+        <span class="q-number">06</span>
+        <span class="q-text">Suggestions for improvement?</span>
       </div>
-
-      <textarea formControlName="improvement"></textarea>
-
+      <textarea formControlName="improvement" placeholder="Your ideas can help us build something better..."></textarea>
       <div class="error" *ngIf="feedbackForm.get('improvement')?.touched && feedbackForm.get('improvement')?.invalid">
         This field is required
       </div>
@@ -157,102 +149,119 @@
     <!-- Q7 -->
     <div class="question-card">
       <div class="q-title">
-        <span class="q-number">7</span>
-        Allow location access?
+        <span class="q-number">07</span>
+        <span class="q-text">Allow location access?</span>
       </div>
-
+      <p class="q-hint">Helps us understand regional participation</p>
       <div class="options grid-2">
         <label class="pill">
           <input type="radio" formControlName="location" value="yes">
-          <span>Yes</span>
+          <span>📍 Yes, share location</span>
         </label>
-
         <label class="pill">
           <input type="radio" formControlName="location" value="no">
-          <span>No</span>
+          <span>🚫 No thanks</span>
         </label>
       </div>
-
       <div class="error" *ngIf="feedbackForm.get('location')?.touched && feedbackForm.get('location')?.invalid">
         Please select an option
       </div>
-
-     <!-- Location Status -->
-<!-- Location Status -->
-<div style="margin-top:10px;">
-
-  <!-- LOADER while fetching -->
-  <div *ngIf="locationLoading" style="display:flex; align-items:center; gap:8px; font-size:13px; color:#888;">
-    <div style="
-      width: 16px; height: 16px;
-      border: 2px solid #ccc;
-      border-top-color: #555;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      flex-shrink: 0;
-    "></div>
-    Fetching your location...
-  </div>
-
-  <!-- SUCCESS after location fetched -->
-  <div *ngIf="!locationLoading && feedbackForm.get('location')?.value === 'yes' && feedbackForm.value.latitude !== null && feedbackForm.value.latitude !== 0"
-    style="font-size:13px; color: green;">
-    📍 {{ feedbackForm.value.areaName || 'Location captured' }}
-    ({{ feedbackForm.value.latitude | number:'1.4-4' }}, {{ feedbackForm.value.longitude | number:'1.4-4' }})
-  </div>
-
-</div>
+      <div style="margin-top:12px;">
+        <div *ngIf="!locationLoading && feedbackForm.get('location')?.value === 'yes' && feedbackForm.value.latitude !== null && feedbackForm.value.latitude !== 0"
+          class="location-success">
+          <span class="location-dot"></span>
+          <span>
+            {{ feedbackForm.value.areaName || 'Location captured' }}
+            &nbsp;({{ feedbackForm.value.latitude | number:'1.4-4' }}, {{ feedbackForm.value.longitude | number:'1.4-4' }})
+          </span>
+        </div>
+      </div>
     </div>
 
-    
-<!-- Q8 -->
-<div class="question-card">
-  <div class="q-title">
-    <span class="q-number">8</span>
-    Are you facing any kind of challenge?
-  </div>
+    <!-- Q8 -->
+    <div class="question-card">
+      <div class="q-title">
+        <span class="q-number">08</span>
+        <span class="q-text">Are you facing any kind of challenge?</span>
+      </div>
+      <div class="options grid-2">
+        <label class="pill" *ngFor="let opt of ['In hostel', 'During your journey', 'While travelling', 'No']">
+          <input type="radio" formControlName="challenge" [value]="opt">
+          <span>{{ opt }}</span>
+        </label>
+      </div>
+      <div class="error" *ngIf="feedbackForm.get('challenge')?.touched && feedbackForm.get('challenge')?.invalid">
+        Please select an option
+      </div>
+      <div *ngIf="showChallengeDetail" class="challenge-detail-wrap">
+        <label class="challenge-label">Please describe your challenge:</label>
+        <textarea formControlName="challengeDetail" placeholder="Tell us more about what you're facing..."></textarea>
+      </div>
+    </div>
 
-  <div class="options grid-2">
-    <label class="pill" *ngFor="let opt of ['In hostel', 'During your journey', 'While travelling', 'No']">
-      <input type="radio" formControlName="challenge" [value]="opt">
-      <span>{{ opt }}</span>
-    </label>
-  </div>
+    <!-- SUBMIT -->
+    <button type="submit" class="submit-btn" [disabled]="feedbackForm.invalid">
+      <span class="btn-text">Submit Feedback</span>
+      <span class="btn-icon">✈️</span>
+    </button>
 
-  <div class="error" *ngIf="feedbackForm.get('challenge')?.touched && feedbackForm.get('challenge')?.invalid">
-    Please select an option
-  </div>
+  </form>
 
-  <!-- Conditional textbox -->
-  <div *ngIf="showChallengeDetail" style="margin-top: 14px;">
-    <label style="font-size: 14px; color: var(--color-text-secondary); display: block; margin-bottom: 6px;">
-      Please describe your challenge:
-    </label>
-    <textarea formControlName="challengeDetail" placeholder="Tell us more..."></textarea>
+</div>
+
+<!-- LOCATION LOADING OVERLAY -->
+<div class="glass-overlay" *ngIf="locationLoading">
+  <div class="glass-modal location-modal">
+    <div class="pulse-ring"></div>
+    <div class="location-icon-wrap">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="url(#locGrad)"/>
+        <circle cx="12" cy="9" r="2.5" fill="white"/>
+        <defs>
+          <linearGradient id="locGrad" x1="5" y1="2" x2="19" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#0ea5e9"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <h3>Fetching your location</h3>
+    <p>Please allow location access in your browser</p>
+    <div class="location-progress">
+      <div class="location-progress-bar"></div>
+    </div>
   </div>
 </div>
 
-    <!-- SUBMIT -->
-    <button type="submit" [disabled]="feedbackForm.invalid">
-      ✈️ Submit Feedback
-    </button>
-
-<!-- LOADER -->
-<div class="overlay" *ngIf="isSubmitting">
-  <div class="loader-box">
-    <div class="spinner"></div>
-    <p>Submitting your feedback...</p>
+<!-- SUBMIT LOADING OVERLAY -->
+<div class="glass-overlay" *ngIf="isSubmitting">
+  <div class="glass-modal submit-modal">
+    <div class="submit-spinner">
+      <div class="spinner-ring"></div>
+      <div class="spinner-ring ring-2"></div>
+      <div class="spinner-ring ring-3"></div>
+    </div>
+    <h3>Submitting your feedback</h3>
+    <p>Just a moment...</p>
   </div>
 </div>
 
 <!-- SUCCESS DIALOG -->
-<div class="overlay" *ngIf="showSuccess">
-  <div class="success-box">
-    <h2>🙏 Thank You!</h2>
-    <p>Your feedback has been submitted successfully.</p>
+<div class="glass-overlay" *ngIf="showSuccess">
+  <div class="glass-modal success-modal">
+    <div class="success-icon">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="url(#successGrad)"/>
+        <path d="M7 12.5l3.5 3.5 6.5-7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="successGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#10b981"/>
+            <stop offset="100%" stop-color="#059669"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <h3>Thank You! 🙏</h3>
+    <p>Your feedback has been submitted successfully</p>
   </div>
-</div>
-
-  </form>
-
 </div>
