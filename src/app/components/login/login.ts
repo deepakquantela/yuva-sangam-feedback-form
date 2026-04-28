@@ -178,10 +178,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
     });
   }
 
-  ngAfterViewInit() {
-    // Render the Google Sign-In button
-    setTimeout(() => {
-      this.authService.renderButton('googleSignInButton');
-    }, 100);
-  }
+  async ngAfterViewInit() {
+  await this.authService.waitForGoogleReady();
+  this.authService.renderButton('googleSignInButton');
+}
 }
