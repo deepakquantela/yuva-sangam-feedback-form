@@ -248,7 +248,8 @@ export class GoogleAuthService {
       if (element) {
         google.accounts.id.renderButton(element, {
           theme: 'outline',
-          size: 'large'
+          size: 'large',
+           width: 280 
         });
       }
     }

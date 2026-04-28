@@ -21,8 +21,12 @@ declare var google: any;
     <p class="subtitle">
       Sign in with your Google account to share your valuable feedback
     </p>
-
-    <div id="googleSignInButton" class="google-button"></div>
+//
+    <div id="googleSignInButton" class="google-button">
+    <button (click)="manualLogin()" class="fallback-btn">
+  Continue with Google
+</button>
+    </div>
 
     <p class="info-text">
       Your feedback helps us improve the programme
@@ -196,8 +200,23 @@ export class LoginComponent implements OnInit, AfterViewInit {
     });
   }
 
-  async ngAfterViewInit() {
+//   async ngAfterViewInit() {
+//   await this.authService.waitForGoogleReady();
+//   this.authService.renderButton('googleSignInButton');
+// }
+
+manualLogin() {
+  if (typeof google !== 'undefined') {
+    google.accounts.id.prompt(); // fallback popup
+  }
+}
+
+async ngAfterViewInit() {
   await this.authService.waitForGoogleReady();
-  this.authService.renderButton('googleSignInButton');
+
+  // iOS fix: delay rendering slightly
+  setTimeout(() => {
+    this.authService.renderButton('googleSignInButton');
+  }, 500);
 }
 }
