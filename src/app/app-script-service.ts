@@ -6,7 +6,7 @@ import { Injectable } from '@angular/core';
 })
 export class AppsScriptService {
 
-  private scriptUrl = 'https://script.google.com/macros/s/AKfycbyTj9kZxWoTAXlJ2yd7rBEqbkx9Iv2uRywCoaPvWK3ezHHNcKXMUoUeSFDcGyF0Xr78/exec';
+  private scriptUrl = 'https://script.google.com/macros/s/AKfycbxKWsjydF6Hwt_6-S717rLLap5cf5Gdy4JNfUdVB2KQWkc1rieP5rk7g1dYqZObGAVx/exec';
 
   constructor() {}
 

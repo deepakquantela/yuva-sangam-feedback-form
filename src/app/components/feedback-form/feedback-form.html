@@ -8,7 +8,7 @@
   <!-- HEADER -->
   <div class="header">
     <div class="header-badge">Yuva Sangam Programme</div>
-    <div class="icon">💬</div>
+    <div class="icon">📝</div>
     <h1>Share Your Experience</h1>
     <p class="header-sub">Your feedback helps shape a better programme</p>
   </div>
@@ -30,7 +30,7 @@
         </div>
       </div>
       <hr>
-      <button class="logout-option" (click)="logout()">🚪 Logout</button>
+      <button class="logout-option" (click)="logout()"> Logout ➜]</button>
     </div>
   </div>
 
@@ -156,11 +156,12 @@
       <div class="options grid-2">
         <label class="pill">
           <input type="radio" formControlName="location" value="yes">
-          <span>📍 Yes, share location</span>
+          <span>📍 Yes
+          </span>
         </label>
         <label class="pill">
           <input type="radio" formControlName="location" value="no">
-          <span>🚫 No thanks</span>
+          <span>No</span>
         </label>
       </div>
       <div class="error" *ngIf="feedbackForm.get('location')?.touched && feedbackForm.get('location')?.invalid">
@@ -220,7 +221,7 @@
         <defs>
           <linearGradient id="locGrad" x1="5" y1="2" x2="19" y2="22" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#1d4ed8"/>
-            <stop offset="100%" stop-color="#0ea5e9"/>
+            <stop offset="80%" stop-color="#0ea5e9"/>
           </linearGradient>
         </defs>
       </svg>
@@ -256,7 +257,7 @@
         <defs>
           <linearGradient id="successGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#10b981"/>
-            <stop offset="100%" stop-color="#059669"/>
+            <stop offset="80%" stop-color="#059669"/>
           </linearGradient>
         </defs>
       </svg>
