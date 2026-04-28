@@ -21,7 +21,7 @@ declare var google: any;
     <p class="subtitle">
       Sign in with your Google account to share your valuable feedback
     </p>
-//
+
     <div id="googleSignInButton" class="google-button">
     <button (click)="manualLogin()" class="fallback-btn">
   Continue with Google
