@@ -123,6 +123,19 @@ body {
   display: flex;
   justify-content: center;
   margin: 25px 0;
+  min-height: 50px;
+}
+
+/* iOS/Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+  #googleSignInButton {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  
+  #googleSignInButton div {
+    -webkit-appearance: none;
+  }
 }
 
 /* ===== RESPONSIVE DESIGN ===== */
@@ -140,6 +153,11 @@ body {
 
   .subtitle {
     font-size: 0.9rem;
+  }
+
+  #googleSignInButton {
+    overflow: visible;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
@@ -160,8 +178,8 @@ body {
   .logo-section h1 {
     font-size: 2.5rem;
   }
-}
-  `]
+  }
+`]
 })
 export class LoginComponent implements OnInit, AfterViewInit {
   constructor(
